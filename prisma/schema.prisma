@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum RapidChargeEnum {
+  Yes
+  No
+}
+
+model EvMetrics {
+  id              Int       @id @default(autoincrement())
+  Brand           String    @db.VarChar(100)
+  Model           String    @db.VarChar(200)
+  AccelSec        Decimal?  @db.Decimal(5, 2)
+  TopSpeed_KmH    Int?
+  Range_Km        Int?
+  Efficiency_WhKm Int?
+  FastCharge_KmH  Int?
+  RapidCharge     RapidChargeEnum?
+  PowerTrain      String?   @db.VarChar(10)
+  PlugType        String?   @db.VarChar(50)
+  BodyStyle       String?   @db.VarChar(50)
+  Segment         String?   @db.VarChar(10)
+  Seats           Int?
+  PriceEuro       Decimal?  @db.Decimal(10, 2)
+  Date            DateTime? @db.Date
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  @@index([Brand])
+  @@index([Model])
+  @@index([Segment])
+  @@index([Range_Km])
+  @@index([PriceEuro])
+  @@map("EvMetrics")
+}
+
